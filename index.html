@@ -168,7 +168,7 @@ body:not(.locked) #lock{display:none}
 .cred{margin:20px 0 0;font-size:13px;color:var(--mute)}
 dialog#md{border:0;padding:0;background:transparent;color:var(--ink);max-width:min(940px,calc(100vw - 24px));width:100%}
 dialog#md::backdrop{background:rgba(3,6,13,.72);backdrop-filter:blur(6px)}
-.mdc{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;padding:20px;position:relative}
+.mdc{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;padding:20px;position:relative;align-items:start}
 .mdc .im{background:#fff;border-radius:12px;overflow:hidden;max-height:72vh;display:grid;place-items:center}
 .mdc .im img{width:100%;height:100%;max-height:72vh;object-fit:contain;display:block}
 .mdc h2{margin:6px 0 4px}
@@ -182,6 +182,14 @@ dialog#md::backdrop{background:rgba(3,6,13,.72);backdrop-filter:blur(6px)}
 @media(max-width:700px){.mdc{grid-template-columns:minmax(0,1fr);padding:14px}.mdc .im{max-height:46vh}.mdc .im img{max-height:46vh}.mgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.atlas .mgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
 .ml{display:none}
 @media(max-width:600px){.tab svg{display:none}.ml{display:inline}.dl{display:none}.tabbar{gap:0;padding:0 6px}.tab{padding:0 6px;font-size:14px}.exit{padding:0 8px;font-size:13px;flex:none}}
+.oif{margin:0 0 16px;display:grid;gap:12px}
+.oif dt{font-size:12.5px;font-weight:700;color:var(--acc);margin:0 0 4px}
+.oif dd{margin:0}
+.oif ul{margin:0;padding-left:18px;color:var(--soft);font-size:14.5px;line-height:1.45}
+.oif li{margin:2px 0}
+.mdc p.note{font-size:14px;padding:12px 14px;border-left:3px solid var(--acc);background:rgba(61,155,255,.08);border-radius:0 10px 10px 0}
+.mdc>div:last-child{max-height:72vh;overflow:auto;padding-right:6px}
+@media(max-width:700px){.mdc>div:last-child{max-height:none;overflow:visible}dialog#md{max-height:calc(100vh - 24px);overflow:auto}}
 /* sobre */
 #p-s{padding:32px 0 96px}
 .about{display:grid;grid-template-columns:260px minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start;padding:clamp(24px,4vw,48px)}
@@ -292,7 +300,7 @@ footer{border-top:1px solid var(--edge);padding:28px 0 40px;color:var(--mute);fo
 <footer><div class="wrap">Liberação em Atletas · Com prof. Rafael Gonzalez · Reforço da aula da Ação de Recovery da Corrida LevinRun</div></footer>
 <script>
 {
-const SALT='31265cc3637af8f6026563006aba13d6',ITER=250000;
+const SALT='a4d4e7f594b1a68ed1ab2844f75a5eb4',ITER=250000;
 const $=id=>document.getElementById(id);
 const hex=h=>new Uint8Array(h.match(/../g).map(x=>parseInt(x,16)));
 const KS='lea-key';
@@ -334,7 +342,7 @@ const appears=id=>L.filter(a=>(a.mu||[]).includes(id));
 function mcard(id,ap){const m=MUi[id];if(!m)return '';const n=appears(id).length;
  return `<button class="mcard" data-mu="${esc(id)}"><span class="im"><img data-mimg="${esc(id)}" alt="${esc(m.n)}"></span><b>${esc(m.n)}</b><small>${esc(m.r)}</small>${ap?`<span class="ap">${n} ${n===1?'aula':'aulas'}</span>`:''}</button>`}
 function openMu(id){const m=MUi[id];if(!m)return;
- $('mdc').innerHTML=`<button class="xclose" id="xc" aria-label="Fechar">×</button><div class="im"><img data-mimg="${esc(id)}" alt="${esc(m.n)}"></div><div><h2>${esc(m.n)}</h2><p class="rg">${esc(m.r)}</p><p>${esc(m.d)}</p><h3 style="margin:0 0 10px;font-size:13px;color:var(--acc)">Aparece nas aulas</h3><div class="ls2">${appears(id).map(a=>`<a href="#${esc(a.id)}">${esc(a.t)}<small>Ensinamento ${a.mi+1} · Aula ${a.ai+1}</small></a>`).join('')}</div></div>`;
+ $('mdc').innerHTML=`<button class="xclose" id="xc" aria-label="Fechar">×</button><div class="im"><img data-mimg="${esc(id)}" alt="${esc(m.n)}"></div><div><h2>${esc(m.n)}</h2><p class="rg">${esc(m.r)}</p><dl class="oif">${[['Origem',m.o],['Inserção',m.i],['Função',m.f]].map(([t,v])=>`<dt>${t}</dt><dd><ul>${(v||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></dd>`).join('')}</dl><p class="note"><b>Na aula:</b> ${esc(m.d)}</p><h3 style="margin:0 0 10px;font-size:13px;color:var(--acc)">Aparece nas aulas</h3><div class="ls2">${appears(id).map(a=>`<a href="#${esc(a.id)}">${esc(a.t)}<small>Ensinamento ${a.mi+1} · Aula ${a.ai+1}</small></a>`).join('')}</div></div>`;
  fillImgs($('mdc'));const d=$('md');if(d.showModal)d.showModal();else d.setAttribute('open','');$('xc').onclick=()=>d.close()}
 document.addEventListener('click',e=>{const c=e.target.closest('.mcard');if(c){openMu(c.dataset.mu);return}
  if(e.target.closest('.ls2 a')){$('md').close()} if(e.target===$('md'))$('md').close()});
