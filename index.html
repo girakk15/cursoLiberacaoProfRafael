@@ -147,6 +147,41 @@ body:not(.locked) #lock{display:none}
 .load i{width:14px;height:14px;border-radius:50%;border:2px solid rgba(255,255,255,.25);border-top-color:var(--acc);animation:sp .8s linear infinite}
 @keyframes sp{to{transform:rotate(360deg)}}
 .screen{position:relative}
+
+/* músculos */
+.musc{margin-top:24px}
+.musc h3,.atlas-h p{margin:0 0 12px;font-size:13px;font-weight:700;color:var(--acc)}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.mcard{appearance:none;text-align:left;font:inherit;color:var(--ink);background:var(--glass);border:1px solid var(--edge);border-radius:14px;padding:8px;cursor:pointer;transition:border-color .2s,background .2s;display:flex;flex-direction:column}
+.mcard:hover{border-color:var(--acc);background:var(--glass2)}
+.mcard .im{aspect-ratio:4/3;border-radius:10px;background:#fff;overflow:hidden;display:block}
+.mcard img{width:100%;height:100%;object-fit:contain;display:block}
+.mcard b{font-size:14.5px;line-height:1.25;margin:10px 4px 2px}
+.mcard small{font-size:12.5px;color:var(--mute);margin:0 4px 4px}
+.mcard .ap{margin:6px 4px 4px;font-size:12.5px;color:var(--soft)}
+#p-m{padding:32px 0 96px}
+.atlas{padding:clamp(20px,3vw,32px)}
+.atlas-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:8px 24px;margin-bottom:20px}
+.atlas-h h2{margin:0}
+.atlas-h p{margin:0;color:var(--mute);font-weight:500;font-size:14px}
+.atlas .mgrid{grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+.cred{margin:20px 0 0;font-size:13px;color:var(--mute)}
+dialog#md{border:0;padding:0;background:transparent;color:var(--ink);max-width:min(940px,calc(100vw - 24px));width:100%}
+dialog#md::backdrop{background:rgba(3,6,13,.72);backdrop-filter:blur(6px)}
+.mdc{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;padding:20px;position:relative}
+.mdc .im{background:#fff;border-radius:12px;overflow:hidden;max-height:72vh;display:grid;place-items:center}
+.mdc .im img{width:100%;height:100%;max-height:72vh;object-fit:contain;display:block}
+.mdc h2{margin:6px 0 4px}
+.mdc .rg{color:var(--acc);font-weight:600;font-size:14px;margin:0 0 14px}
+.mdc p{color:var(--soft);margin:0 0 16px}
+.mdc .ls2{display:flex;flex-direction:column;gap:6px}
+.mdc .ls2 a{color:#dfe6f3;text-decoration:none;padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid var(--edge);font-size:14px}
+.mdc .ls2 a:hover{border-color:var(--acc)}
+.mdc .ls2 small{display:block;color:var(--mute);font-size:12px}
+.xclose{position:absolute;top:10px;right:10px;width:40px;height:40px;border-radius:50%;border:1px solid var(--edge2);background:rgba(6,11,23,.7);color:#fff;font-size:20px;cursor:pointer;line-height:1}
+@media(max-width:700px){.mdc{grid-template-columns:minmax(0,1fr);padding:14px}.mdc .im{max-height:46vh}.mdc .im img{max-height:46vh}.mgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.atlas .mgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+.ml{display:none}
+@media(max-width:600px){.tab svg{display:none}.ml{display:inline}.dl{display:none}.tabbar{gap:0;padding:0 6px}.tab{padding:0 6px;font-size:14px}.exit{padding:0 8px;font-size:13px;flex:none}}
 /* sobre */
 #p-s{padding:32px 0 96px}
 .about{display:grid;grid-template-columns:260px minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start;padding:clamp(24px,4vw,48px)}
@@ -205,7 +240,8 @@ footer{border-top:1px solid var(--edge);padding:28px 0 40px;color:var(--mute);fo
 <div class="tabs"><div class="wrap">
  <div class="tabbar glass" role="tablist">
   <button class="tab" role="tab" id="tab-c" aria-selected="true" aria-controls="p-c"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v16l14-8z" fill="currentColor"/></svg>Conteúdo</button>
-  <button class="tab" role="tab" id="tab-s" aria-selected="false" aria-controls="p-s"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Sobre o professor</button>
+  <button class="tab" role="tab" id="tab-m" aria-selected="false" aria-controls="p-m"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 3c-2 4-2 14 0 18M17 3c2 4 2 14 0 18M7 8h10M7 16h10"/></svg>Músculos</button>
+  <button class="tab" role="tab" id="tab-s" aria-selected="false" aria-controls="p-s"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span class="dl">Sobre o professor</span><span class="ml">Professor</span></button>
   <button class="exit" id="exit" title="Sair e esquecer a senha neste aparelho">Sair</button>
  </div>
 </div></div>
@@ -218,6 +254,7 @@ footer{border-top:1px solid var(--edge);padding:28px 0 40px;color:var(--mute);fo
     <div class="trow"><h2 id="ttl"></h2><button class="mark" id="mark"></button></div>
     <p class="desc" id="dsc"></p>
     <div class="keys glass"><h3>Pontos-chave</h3><ul id="keys"></ul><button class="more" id="more" hidden></button></div>
+    <div class="musc" id="musc" hidden><h3>Músculos desta aula</h3><div class="mgrid" id="mgrid"></div></div>
     <div class="nav">
      <button class="btn" id="prev" aria-label="Aula anterior">← Anterior</button>
      <button class="btn pri" id="next"><span class="nt"><small>Próxima aula</small><span id="nextT"></span></span><span aria-hidden="true">→</span></button>
@@ -230,6 +267,13 @@ footer{border-top:1px solid var(--edge);padding:28px 0 40px;color:var(--mute);fo
    <div class="sf"><label class="auto">Tocar a próxima automaticamente<span class="sw"><input type="checkbox" id="auto" checked><span></span></span></label></div>
   </aside>
  </main>
+ <section class="panel" id="p-m" role="tabpanel" aria-labelledby="tab-m" hidden>
+  <div class="atlas glass">
+   <div class="atlas-h"><h2>Músculos citados nas aulas</h2><p>Toque em um músculo para ver a imagem e as aulas em que ele aparece.</p></div>
+   <div class="mgrid" id="atlas"></div>
+   <p class="cred">Ilustrações anatômicas: Kenhub (kenhub.com) e materiais de referência de anatomia.</p>
+  </div>
+ </section>
  <section class="panel" id="p-s" role="tabpanel" aria-labelledby="tab-s" hidden>
   <div class="about glass">
    <img id="profimg" alt="Professor Rafael Gonzalez">
@@ -244,10 +288,11 @@ footer{border-top:1px solid var(--edge);padding:28px 0 40px;color:var(--mute);fo
   </div>
  </section>
 </div>
+<dialog id="md" aria-label="Músculo"><div class="mdc glass" id="mdc"></div></dialog>
 <footer><div class="wrap">Liberação em Atletas · Com prof. Rafael Gonzalez · Reforço da aula da Ação de Recovery da Corrida LevinRun</div></footer>
 <script>
 {
-const SALT='ccc810b04a591f3365c7c2ed740edf4a',ITER=250000;
+const SALT='31265cc3637af8f6026563006aba13d6',ITER=250000;
 const $=id=>document.getElementById(id);
 const hex=h=>new Uint8Array(h.match(/../g).map(x=>parseInt(x,16)));
 const KS='lea-key';
@@ -282,6 +327,17 @@ const mins=s=>Math.round(s/60)+' min';
 let done=new Set();try{done=new Set(JSON.parse(localStorage.getItem('curso-rafael-done')||'[]'))}catch(e){}
 const save=()=>{try{localStorage.setItem('curso-rafael-done',JSON.stringify([...done]))}catch(e){}};
 let cur=0,openM=0,showAll=false,tok=0,vURL=null,pURL=null;
+const MU=DATA.mus||[],MUi=Object.fromEntries(MU.map(m=>[m.id,m])),IC=new Map();
+function mimg(id){if(!IC.has(id))IC.set(id,getBin(MUi[id].img).then(b=>dec(KEY,b)).then(d=>URL.createObjectURL(new Blob([d],{type:'image/jpeg'}))));return IC.get(id)}
+function fillImgs(root){root.querySelectorAll('img[data-mimg]').forEach(im=>{mimg(im.dataset.mimg).then(u=>{im.src=u}).catch(()=>{})})}
+const appears=id=>L.filter(a=>(a.mu||[]).includes(id));
+function mcard(id,ap){const m=MUi[id];if(!m)return '';const n=appears(id).length;
+ return `<button class="mcard" data-mu="${esc(id)}"><span class="im"><img data-mimg="${esc(id)}" alt="${esc(m.n)}"></span><b>${esc(m.n)}</b><small>${esc(m.r)}</small>${ap?`<span class="ap">${n} ${n===1?'aula':'aulas'}</span>`:''}</button>`}
+function openMu(id){const m=MUi[id];if(!m)return;
+ $('mdc').innerHTML=`<button class="xclose" id="xc" aria-label="Fechar">×</button><div class="im"><img data-mimg="${esc(id)}" alt="${esc(m.n)}"></div><div><h2>${esc(m.n)}</h2><p class="rg">${esc(m.r)}</p><p>${esc(m.d)}</p><h3 style="margin:0 0 10px;font-size:13px;color:var(--acc)">Aparece nas aulas</h3><div class="ls2">${appears(id).map(a=>`<a href="#${esc(a.id)}">${esc(a.t)}<small>Ensinamento ${a.mi+1} · Aula ${a.ai+1}</small></a>`).join('')}</div></div>`;
+ fillImgs($('mdc'));const d=$('md');if(d.showModal)d.showModal();else d.setAttribute('open','');$('xc').onclick=()=>d.close()}
+document.addEventListener('click',e=>{const c=e.target.closest('.mcard');if(c){openMu(c.dataset.mu);return}
+ if(e.target.closest('.ls2 a')){$('md').close()} if(e.target===$('md'))$('md').close()});
 $('tot').textContent=mins(L.reduce((s,a)=>s+a.dur,0));
 $('nm').textContent=M.length;$('na').textContent=L.length;
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -318,6 +374,7 @@ function show(i,play){
  cur=Math.max(0,Math.min(L.length-1,i));const a=L[cur];openM=a.mi;showAll=false;
  $('kE').textContent='Ensinamento '+(a.mi+1);$('kA').textContent='Aula '+(a.ai+1)+' de '+M[a.mi].a.length;
  $('ttl').textContent=a.t;$('dsc').textContent=a.d;keys();
+ const mu=a.mu||[];$('musc').hidden=!mu.length;$('mgrid').innerHTML=mu.map(id=>mcard(id,false)).join('');fillImgs($('mgrid'));
  $('prev').disabled=cur===0;$('next').disabled=cur===L.length-1;
  $('nextT').textContent=cur<L.length-1?L[cur+1].t:'Você chegou ao fim';
  const m=$('mark'),ok=done.has(a.id);m.classList.toggle('on',ok);m.textContent=ok?'✓ Assistida':'Marcar como assistida';m.setAttribute('aria-pressed',ok);
@@ -326,15 +383,17 @@ function show(i,play){
 }
 let shown=-1;
 function go(i,play){show(i,play);if(shown!==cur){shown=cur;media(L[cur],play)}}
-function tab(which){const c=which==='c';$('tab-c').setAttribute('aria-selected',c);$('tab-s').setAttribute('aria-selected',!c);$('p-c').hidden=!c;$('p-s').hidden=c}
-$('tab-c').onclick=()=>{tab('c');if(location.hash==='#sobre')location.hash=L[cur].id};$('tab-s').onclick=()=>{tab('s');$('vid').pause()};
-function route(play){if(location.hash==='#sobre'){tab('s');if(shown<0)go(cur,false);return}tab('c');const i=L.findIndex(a=>'#'+a.id===location.hash);go(i<0?0:i,play)}
+let atlasLoaded=false;
+function tab(w){for(const k of ['c','m','s']){$('tab-'+k).setAttribute('aria-selected',k===w);$('p-'+k).hidden=k!==w}if(w==='m'&&!atlasLoaded){atlasLoaded=true;fillImgs($('atlas'))}if(w!=='c')$('vid').pause()}
+$('tab-c').onclick=()=>{tab('c');if(location.hash==='#sobre'||location.hash==='#musculos')location.hash=L[cur].id};$('tab-s').onclick=()=>{location.hash='sobre'};$('tab-m').onclick=()=>{location.hash='musculos'};
+function route(play){if(location.hash==='#sobre'||location.hash==='#musculos'){tab(location.hash==='#sobre'?'s':'m');if(shown<0)go(cur,false);return}if($('md').open)$('md').close();tab('c');const i=L.findIndex(a=>'#'+a.id===location.hash);go(i<0?0:i,play)}
 window.addEventListener('hashchange',()=>route(true));
 $('prev').onclick=()=>{location.hash=L[cur-1].id};
 $('next').onclick=()=>{location.hash=L[cur+1].id};
 $('mark').onclick=()=>{const id=L[cur].id;done.has(id)?done.delete(id):done.add(id);save();show(cur,false)};
 $('vid').addEventListener('ended',()=>{done.add(L[cur].id);save();if($('auto').checked&&cur<L.length-1)location.hash=L[cur+1].id;else show(cur,false)});
 document.addEventListener('keydown',e=>{if(!e.altKey)return;if(e.key==='ArrowRight'&&cur<L.length-1)location.hash=L[cur+1].id;if(e.key==='ArrowLeft'&&cur>0)location.hash=L[cur-1].id});
+$('atlas').innerHTML=MU.map(m=>mcard(m.id,true)).join('');
 route(false);
 }
 }
